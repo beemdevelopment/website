@@ -1,388 +1,640 @@
-import "./App.css";
+import { useEffect, useState } from "react";
+import {
+  ArrowDown,
+  ArrowDownToLine,
+  ArrowRight,
+  ArrowUpRight,
+  Check,
+  CheckCheck,
+  ChevronDown,
+  Code2,
+  Fingerprint,
+  Github,
+  Heart,
+  KeyRound,
+  LockKeyhole,
+  Menu,
+  Moon,
+  Palette,
+  ScanLine,
+  ShieldCheck,
+  Smartphone,
+  Sparkles,
+  Star,
+  Sun,
+  WifiOff,
+  X,
+} from "lucide-react";
+import { siGoogleplay, siFdroid } from "simple-icons/icons";
 import HeroScreenshot from "../../assets/screenshots/hero.png";
-import IconImage from "../../assets/icon.png";
-import Faq from "../../components/Faq";
-import Features from "../../components/Features";
-import ReviewSection from "../../components/Reviews/ReviewSection";
-import { siGithub, siX, siBuymeacoffee, siGmail } from "simple-icons/icons";
-
-// @ts-ignore
-import { QRCode } from "react-qr-code";
-import Icon from "../../components/Icon";
+import { reviews } from "../../data/reviews";
+import "./App.css";
 
 export { Page };
 
-function Page() {
+const github = "https://github.com/beemdevelopment/Aegis";
+const playStore =
+  "https://play.google.com/store/apps/details?id=com.beemdevelopment.aegis";
+const fdroid = "https://f-droid.org/packages/com.beemdevelopment.aegis/";
+
+const features = [
+  {
+    icon: LockKeyhole,
+    title: "A vault. Not just an app.",
+    text: "Keep your tokens encrypted at rest. Only you can open your vault with your password or biometric unlock.",
+    label: "SECURE BY DESIGN",
+    className: "vault-feature",
+  },
+  {
+    icon: ArrowDownToLine,
+    title: "Your tokens. Your choice.",
+    text: "Switch phones, not authenticators. Import from other apps, export your tokens, and set up automatic backups.",
+    label: "NO LOCK-IN",
+    className: "backup-feature",
+  },
+  {
+    icon: Palette,
+    title: "Make yourself at home.",
+    text: "Find your accounts at a glance with custom icons, groups, and flexible views. Light, dark, or Material You: make it yours.",
+    label: "PERSONAL BY DEFAULT",
+    className: "theme-feature",
+  },
+];
+
+const faqs = [
+  {
+    question: "What is Aegis Authenticator?",
+    answer: (
+      <>
+        Aegis is a free, open-source Android app that generates 2-step
+        verification codes for your online accounts. It supports the
+        industry-standard HOTP and TOTP algorithms, so it works with services
+        that support authenticator apps.
+      </>
+    ),
+  },
+  {
+    question: "Can I move from another authenticator?",
+    answer: (
+      <>
+        Yes. Aegis can import tokens from a wide variety of authenticator apps,
+        including Google Authenticator, andOTP, and FreeOTP. Available import
+        methods vary by app. Check the{" "}
+        <a href={`${github}#importing-from-other-apps`}>import documentation</a>{" "}
+        for details, and keep a backup before switching.
+      </>
+    ),
+  },
+  {
+    question: "Does Aegis work without an internet connection?",
+    answer: (
+      <>
+        Yes. Your verification codes are generated on your device, so you can
+        use them offline. You do not need to create an Aegis account or hand
+        over your phone number.
+      </>
+    ),
+  },
+  {
+    question: "What happens if I lose my phone?",
+    answer: (
+      <>
+        You can restore your tokens on another Android device if you have
+        exported a backup. Aegis also supports automatic backups to a location
+        you choose. Set this up before you need it, keep your backup somewhere
+        safe, and remember your vault password.
+      </>
+    ),
+  },
+  {
+    question: "How can I report a bug or support the project?",
+    answer: (
+      <>
+        We build Aegis in our spare time and welcome your help. Report bugs and
+        suggest features on <a href={`${github}/issues`}>GitHub</a>, contribute
+        code or translations, or{" "}
+        <a href="https://www.buymeacoffee.com/beemdevelopment">
+          buy us a coffee
+        </a>
+        . You can also{" "}
+        <a href="mailto:beemdevelopment+support@gmail.com">email us</a> for
+        support.
+      </>
+    ),
+  },
+];
+
+function StoreIcon({ store }: { store: "play" | "fdroid" }) {
   return (
-    <>
-      <div className="bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-300">
-        <header>
-          <nav className="fixed z-30 w-full bg-white/20 dark:bg-gray-900/80 backdrop-blur navbar shadow-2xl shadow-gray-600/5 border-b border-gray-100 dark:border-gray-800 peer-checked:navbar-active dark:shadow-none">
-            <div className="max-w-6xl m-auto px-6 md:px-12 lg:px-6">
-              <div className="flex flex-wrap items-center justify-between gap-6 py-3 md:gap-0 lg:py-5">
-                <div className="w-full items-center flex justify-between lg:w-auto">
-                  <a className="relative z-10 w-10 mx-auto md:mx-0" href="#" aria-label="logo">
-                    <img src={IconImage} />
-                  </a>
-                </div>
-                <div className="navmenu hidden w-full flex-wrap justify-end items-center mb-16 space-y-8 p-6 border border-gray-100 rounded-3xl shadow-2xl shadow-gray-300/20 bg-white lg:space-y-0 lg:p-0 lg:m-0 lg:flex md:flex-nowrap lg:bg-transparent lg:w-7/12 lg:shadow-none dark:shadow-none dark:border-gray-700 lg:border-0">
-                  <div className="text-gray-600 dark:text-gray-300 lg:pr-4">
-                    <ul className="space-y-6 tracking-wide font-medium dark:text-gray text-base lg:text-sm lg:flex lg:space-y-0 ">
-                      <li>
-                        <a
-                          href="#features"
-                          className="block md:px-4 transition text-gray-700 dark:text-gray-300"
-                        >
-                          <span>Features</span>
-                        </a>
-                      </li>
-                      <li>
-                        <a
-                          href="#reviews"
-                          className="block  md:px-4 transition text-gray-700 dark:text-gray-300"
-                        >
-                          <span>Reviews</span>
-                        </a>
-                      </li>
-                      <li>
-                        <a
-                          href="#faq"
-                          className="block md:px-4 transition text-gray-700 dark:text-gray-300"
-                        >
-                          <span>FAQ</span>
-                        </a>
-                      </li>
-                    </ul>
-                  </div>
+    <svg
+      width="21"
+      height="21"
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      <path d={store === "play" ? siGoogleplay.path : siFdroid.path} />
+    </svg>
+  );
+}
 
-                  <div className="w-full space-y-2 border-primary/10 pl-4 dark:border-gray-700 flex flex-col -ml-1 sm:flex-row lg:space-y-0 md:w-max lg:border-l">
-                    <a
-                      aria-label="Download from Google Play Store"
-                      target="about:blank"
-                      href="https://play.google.com/store/apps/details?id=com.beemdevelopment.aegis"
-                      className="relative flex h-9 ml-auto items-center justify-center sm:px-6 before:absolute before:inset-0 before:rounded-full before:bg-sky-600 dark:before:bg-sky-400 before:transition before:duration-300 hover:before:scale-105 active:duration-75 active:before:scale-95"
-                    >
-                      <span className="relative text-sm font-semibold text-white dark:text-gray-900">
-                        Download
-                      </span>
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
+function Page() {
+  const [dark, setDark] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    try {
+      setDark(localStorage.getItem("aegis-theme") === "dark");
+    } catch {
+      /* Theme remains available when storage is blocked. */
+    }
+  }, []);
+
+  function toggleTheme() {
+    const next = !dark;
+    setDark(next);
+    try {
+      localStorage.setItem("aegis-theme", next ? "dark" : "light");
+    } catch {
+      /* Persisting the preference is optional. */
+    }
+  }
+
+  return (
+    <div className={`aegis-site${dark ? " night" : ""}`}>
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
+      <header className="site-header">
+        <div className="container header-inner">
+          <a href="#" className="brand" aria-label="Aegis home">
+            <img src="/aegis.svg" alt="" width="34" height="31" />
+            <span>
+              aegis<span className="brand-dot">.</span>
+            </span>
+          </a>
+          <nav
+            className={`main-nav${menuOpen ? " is-open" : ""}`}
+            id="main-navigation"
+            aria-label="Main navigation"
+          >
+            <a href="#features" onClick={() => setMenuOpen(false)}>
+              Why Aegis?
+            </a>
+            <a href="#open-source" onClick={() => setMenuOpen(false)}>
+              Open source <ArrowUpRight size={13} />
+            </a>
+            <a href="#faq" onClick={() => setMenuOpen(false)}>
+              FAQs
+            </a>
           </nav>
-        </header>
-
-        <div className="absolute top-0 h-[1200px] pointer-events-none w-full bg-[radial-gradient(100%_50%_at_50%_0%,rgba(0,163,255,0.22)_0,rgba(0,163,255,0.0)_50%,rgba(0,163,255,0)_100%)]"></div>
-        <div className="">
-          <div className="overflow-hidden xl:overflow-visible  dark:bg-gray-900 mx-auto max-w-6xl lg:pt-44 lg:pb-44 pt-24 pb-24 flex-col align-center justify-center py-8 px-5 xl:px-0">
-            <svg
-              className="absolute inset-0 -z-10 h-full w-full stroke-white/5 [mask-image:radial-gradient(75%_50%_at_top_center,white,transparent)]"
-              aria-hidden="true"
+          <div className="header-actions">
+            <button
+              className="icon-button theme-button"
+              onClick={toggleTheme}
+              aria-label={
+                dark ? "Switch to light theme" : "Switch to dark theme"
+              }
             >
-              <defs>
-                <pattern
-                  id="hero"
-                  width="80"
-                  height="80"
-                  x="50%"
-                  y="-1"
-                  patternUnits="userSpaceOnUse"
-                >
-                  <path d="M.5 200V.5H200" fill="none"></path>
-                </pattern>
-              </defs>
-              <rect width="100%" height="100%" strokeWidth="0" fill="url(#hero)"></rect>
-            </svg>
-            <div className="relative xl:container m-auto px-6 md:px-12 lg:px-6">
-              <div className="lg:flex">
-                <div className="relative mt-8 md:mt-8 space-y-8 sm:w-10/12 md:w-2/3 lg:ml-0 sm:mx-auto text-center lg:text-left lg:mr-auto lg:w-7/12">
-                  <div className="flex justify-center lg:justify-start">
-                    <a
-                      className="inline-flex items-center gap-x-2 bg-white border border-gray-200 text-sm text-gray-800 p-1 pl-3 rounded-full transition hover:border-gray-300 dark:bg-gray-800 dark:border-gray-700 dark:hover:border-gray-600 dark:text-gray-200"
-                      href="https://github.com/beemdevelopment/aegis"
-                      target="_blank"
-                    >
-                      Check out the source code
-                      <span className="py-2 px-3 inline-flex justify-center items-center gap-x-2 rounded-full bg-gray-200 font-semibold text-sm text-gray-600 dark:bg-gray-700 dark:text-gray-400">
-                        <svg
-                          className="w-2.5 h-2.5"
-                          width="16"
-                          height="16"
-                          viewBox="0 0 16 16"
-                          fill="none"
-                        >
-                          <path
-                            d="M5.27921 2L10.9257 7.64645C11.1209 7.84171 11.1209 8.15829 10.9257 8.35355L5.27921 14"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                          />
-                        </svg>
-                      </span>
-                    </a>
-                  </div>
-                  <h1 className=" w-full mx-0  font-black text-transparant pb-2 text-3xl text-center sm:text-5xl md:text-6xl text-transparent rounded bg-clip-text caret-pink-600 bg-blue-500 lg:w-auto lg:text-left">
-                    Aegis Authenticator
-                  </h1>
-                  <p className="sm:text-lg text-gray-700 dark:text-gray-300 lg:w-11/12">
-                    Aegis Authenticator is a free, secure and open source app for Android to manage
-                    your 2-step verification tokens for your online services.
-                  </p>
-                  <span className="block font-semibold text-gray-500 dark:text-gray-400">
-                    Secure, simple and actively developed.
-                  </span>
-                  <div className="grid grid-cols-3 space-x-4 md:space-x-6 md:flex md:justify-center lg:justify-start">
-                    <a
-                      aria-label="Download from Google Play Store"
-                      target="about:blank"
-                      href="https://play.google.com/store/apps/details?id=com.beemdevelopment.aegis"
-                      className="p-4 px-6 border text-gray-700 hover:text-gray-700 border-gray-200 dark:bg-gray-800 dark:border-gray-700 rounded-full duration-300 hover:border-cyan-400 hover:shadow-lg hover:shadow-cyan-600/20 dark:hover:border-cyan-300/30"
-                    >
-                      <div className="flex justify-center space-x-4">
-                        <svg
-                          className=" fill-gray-700 dark:fill-white mt-1"
-                          width="16"
-                          height="16"
-                          xmlns="http://www.w3.org/2000/svg"
-                          viewBox="0 0 24 24"
-                          fillRule="evenodd"
-                          clipRule="evenodd"
-                        >
-                          <path
-                            fill="current-color"
-                            d="M1.571 23.664l10.531-10.501 3.712 3.701-12.519 6.941c-.476.264-1.059.26-1.532-.011l-.192-.13zm9.469-11.56l-10.04 10.011v-20.022l10.04 10.011zm6.274-4.137l4.905 2.719c.482.268.781.77.781 1.314s-.299 1.046-.781 1.314l-5.039 2.793-4.015-4.003 4.149-4.137zm-15.854-7.534c.09-.087.191-.163.303-.227.473-.271 1.056-.275 1.532-.011l12.653 7.015-3.846 3.835-10.642-10.612z"
-                          />
-                        </svg>
-                        <span className="hidden font-medium md:block dark:text-white">
-                          Google Play Store
-                        </span>
-                      </div>
-                    </a>
-                    <a
-                      aria-label="Download from F-Droid"
-                      target="about:blank"
-                      href="https://f-droid.org/packages/com.beemdevelopment.aegis"
-                      className="p-4 border border-gray-200 text-gray-700  hover:text-gray-700 dark:bg-gray-800  dark:border-gray-700 rounded-full duration-300 hover:border-green-400 hover:shadow-lg hover:shadow-lime-600/20 dark:hover:border-green-300/30"
-                    >
-                      <div className="flex justify-center space-x-4">
-                        <svg
-                          className="my-auto fill-gray-700 dark:fill-white"
-                          width="16"
-                          height="16"
-                          xmlns="http://www.w3.org/2000/svg"
-                          viewBox="0 0 24 24"
-                          role="img"
-                        >
-                          <path d="M20.472 10.081H3.528a1.59 1.59 0 0 0-1.589 1.589v10.59a1.59 1.59 0 0 0 1.589 1.589h16.944a1.59 1.59 0 0 0 1.589-1.589V11.67a1.59 1.59 0 0 0-1.589-1.589zM12 22.525c-3.066 0-5.56-2.494-5.56-5.56s2.494-5.56 5.56-5.56c3.066 0 5.56 2.494 5.56 5.56s-2.494 5.56-5.56 5.56zm0-10.114c-2.511 0-4.554 2.043-4.554 4.554S9.489 21.519 12 21.519s4.554-2.043 4.554-4.554-2.043-4.554-4.554-4.554zm0 7.863a3.322 3.322 0 0 1-3.221-2.568h1.67c.275.581.859.979 1.551.979.96 0 1.721-.761 1.721-1.721 0-.96-.761-1.721-1.721-1.721a1.7 1.7 0 0 0-1.493.874H8.805A3.322 3.322 0 0 1 12 13.655a3.321 3.321 0 0 1 3.309 3.309A3.321 3.321 0 0 1 12 20.274zM23.849.396l-.002.003-.006-.005.004-.004a.668.668 0 0 0-.519-.238.654.654 0 0 0-.512.259l-1.818 2.353a1.564 1.564 0 0 0-.523-.095H3.528c-.184 0-.358.038-.523.095L1.187.41A.657.657 0 0 0 .156.389L.16.393.153.399.151.396a.662.662 0 0 0-.012.824l1.909 2.471a1.587 1.587 0 0 0-.108.566v3.707a1.59 1.59 0 0 0 1.589 1.589h16.944a1.59 1.59 0 0 0 1.589-1.589V4.257c0-.2-.041-.39-.109-.566l1.909-2.471a.663.663 0 0 0-.013-.824zM6.904 8.228a1.787 1.787 0 1 1 0-3.574 1.787 1.787 0 0 1 0 3.574zm10.325 0a1.787 1.787 0 1 1 0-3.574 1.787 1.787 0 0 1 0 3.574z" />
-                        </svg>
-
-                        <span className="hidden font-medium md:block dark:text-white">F-Droid</span>
-                      </div>
-                    </a>
-                    <span className="block my-auto text-xs lg:text-sm text-slate-500 dark:text-white/50">
-                      675K+ installs
-                    </span>
-                  </div>
-                </div>
-                <div className="mt-12 lg:mt-0 lg:absolute justify-center items-center -right-8 lg:w-1/3">
-                  <div className="absolute lg:mt-0 mt-52 left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 overflow-hidden">
-                    <svg
-                      viewBox="0 0 558 558"
-                      width="500"
-                      height="500"
-                      fill="none"
-                      aria-hidden="true"
-                      className="animate-spin-slow lg:hidden sm:block xl:block"
-                    >
-                      <defs>
-                        <linearGradient
-                          id=":Rddaqlla:"
-                          x1="79"
-                          y1="16"
-                          x2="105"
-                          y2="237"
-                          gradientUnits="userSpaceOnUse"
-                        >
-                          <stop stopColor="#13B5C8"></stop>
-                          <stop offset="1" stopColor="#13B5C8" stopOpacity="0"></stop>
-                        </linearGradient>
-                      </defs>
-                      <path
-                        opacity=".2"
-                        d="M1 279C1 125.465 125.465 1 279 1s278 124.465 278 278-124.465 278-278 278S1 432.535 1 279Z"
-                        stroke="#13B5C8"
-                      ></path>
-                      <path
-                        d="M1 279C1 125.465 125.465 1 279 1"
-                        stroke="url(#:Rddaqlla:)"
-                        strokeLinecap="round"
-                      ></path>
-                    </svg>
-                  </div>
-                  <div className="relative h-[550px] overflow-hidden w-full">
-                    <img
-                      src={HeroScreenshot}
-                      className="relative mx-auto overflow-hidden"
-                      alt="wath illustration"
-                      loading="lazy"
-                      width="320"
-                      height="280"
-                    />
-                    <div className="absolute bottom-0 left-0 w-full h-1/4 bg-gradient-to-t from-white dark:from-gray-900"></div>
-                    <div className="bottom-0 left-0 w-full h-1/4 bg-gradient-to-t from-white dark:from-gray-900"></div>
-                  </div>
-                </div>
-                <div className="hidden p-3 ring-1 ring-neutral-950/25 rounded-lg xl:block xl:absolute bg-white shadow-lg z-10 top-32 -right-10">
-                  <div
-                    className=""
-                    style={{ height: "auto", margin: "0 auto", maxWidth: 64, width: "100%" }}
-                  >
-                    <QRCode
-                      size={256}
-                      style={{ height: "auto", maxWidth: "100%", width: "100%" }}
-                      value="https://play.google.com/store/apps/details?id=com.beemdevelopment.aegis"
-                      viewBox={`0 0 256 256`}
-                    />
-                  </div>
-                </div>
-              </div>
-            </div>
+              {dark ? <Sun size={19} /> : <Moon size={19} />}
+            </button>
+            <a className="button button-small" href="#download">
+              Get Aegis <ArrowDownToLine size={15} />
+            </a>
+            <button
+              className="icon-button menu-button"
+              aria-label={menuOpen ? "Close navigation" : "Open navigation"}
+              aria-expanded={menuOpen}
+              aria-controls="main-navigation"
+              onClick={() => setMenuOpen(!menuOpen)}
+            >
+              {menuOpen ? <X /> : <Menu />}
+            </button>
           </div>
         </div>
+      </header>
 
-        <p>
-          <a id="features"></a>
-        </p>
-        <Features></Features>
-
-        <p>
-          <a id="reviews"></a>
-        </p>
-        <ReviewSection></ReviewSection>
-
-        <section className="relative overflow-hidden bg-gray-900 dark:bg-gray-950 py-12 sm:py-28 md:py-12">
-          <div className="absolute top-1/2 left-20 -translate-y-1/2 sm:left-1/2 sm:-translate-x-1/2">
-            <svg
-              viewBox="0 0 558 558"
-              width="500"
-              height="500"
-              fill="none"
-              aria-hidden="true"
-              className="animate-spin-slow lg:hidden sm:block xl:block"
-            >
-              <defs>
-                <linearGradient
-                  id=":Rddaqlla:"
-                  x1="79"
-                  y1="16"
-                  x2="105"
-                  y2="237"
-                  gradientUnits="userSpaceOnUse"
-                >
-                  <stop stopColor="#13B5C8"></stop>
-                  <stop offset="1" stopColor="#13B5C8" stopOpacity="0"></stop>
-                </linearGradient>
-              </defs>
-              <path
-                opacity=".2"
-                d="M1 279C1 125.465 125.465 1 279 1s278 124.465 278 278-124.465 278-278 278S1 432.535 1 279Z"
-                stroke="#13B5C8"
-              ></path>
-              <path
-                d="M1 279C1 125.465 125.465 1 279 1"
-                stroke="url(#:Rddaqlla:)"
-                strokeLinecap="round"
-              ></path>
-            </svg>
+      <main id="main">
+        <section className="hero container" aria-labelledby="hero-title">
+          <div className="hero-copy">
+            <a href={github} className="eyebrow-pill">
+              <span className="status-dot" /> OPEN SOURCE. ALWAYS.{" "}
+              <ArrowUpRight size={13} />
+            </a>
+            <h1 id="hero-title">
+              Your accounts.
+              <br />
+              Your keys.
+              <br />
+              <span>Your peace of mind.</span>
+            </h1>
+            <p className="hero-description">
+              A little extra security. A lot less worry. Aegis is the free,
+              secure, and open-source authenticator for Android that puts you in
+              control.
+            </p>
+            <div className="store-buttons">
+              <a href={playStore} className="button">
+                <StoreIcon store="play" /> Get it on Google Play{" "}
+                <ArrowUpRight size={16} />
+              </a>
+              <a href={fdroid} className="button button-outline">
+                <StoreIcon store="fdroid" /> F-Droid
+              </a>
+            </div>
+            <div className="hero-footnote">
+              <span>
+                <Check size={14} /> Free forever
+              </span>
+              <span>
+                <Check size={14} /> No ads
+              </span>
+              <span>
+                <Check size={14} /> No account needed
+              </span>
+            </div>
           </div>
-          <div className="overflow-hidden mx-auto max-w-6xl flex-col align-center justify-center px-5 xl:px-0 relative">
-            <div className="mx-auto max-w-md sm:text-center">
-              <h2 className="text-3xl font-medium tracking-tight text-white sm:text-4xl">
-                Get started
-              </h2>
-              <p className="mt-4 text-lg text-gray-300">
-                Download the app and start adding your 2FA tokens to your vault and improve your
-                online security.
-              </p>
-              <div className="mt-8 flex justify-center">
-                <a
-                  aria-label="Download from Google Play Store"
-                  target="about:blank"
-                  href="https://play.google.com/store/apps/details?id=com.beemdevelopment.aegis"
-                  className="p-4 border z-10 cursor-pointer bg-gray-200 text-gray-700 hover:text-gray-700 border-gray-200 dark:bg-gray-800 dark:border-gray-700 rounded-full duration-300 hover:border-cyan-400 hover:shadow-lg hover:shadow-cyan-600/20 dark:hover:border-cyan-300/30"
-                >
-                  <div className="flex justify-center space-x-4 -z-10">
-                    <svg
-                      className=" fill-gray-700 dark:fill-white mt-1"
-                      width="16"
-                      height="16"
-                      xmlns="http://www.w3.org/2000/svg"
-                      viewBox="0 0 24 24"
-                      fillRule="evenodd"
-                      clipRule="evenodd"
-                    >
-                      <path
-                        fill="current-color"
-                        d="M1.571 23.664l10.531-10.501 3.712 3.701-12.519 6.941c-.476.264-1.059.26-1.532-.011l-.192-.13zm9.469-11.56l-10.04 10.011v-20.022l10.04 10.011zm6.274-4.137l4.905 2.719c.482.268.781.77.781 1.314s-.299 1.046-.781 1.314l-5.039 2.793-4.015-4.003 4.149-4.137zm-15.854-7.534c.09-.087.191-.163.303-.227.473-.271 1.056-.275 1.532-.011l12.653 7.015-3.846 3.835-10.642-10.612z"
-                      />
-                    </svg>
-                    <span className="hidden font-medium md:block dark:text-white">
-                      Google Play Store
-                    </span>
-                  </div>
-                </a>
-              </div>
+          <div className="hero-art">
+            <div className="orbit orbit-one" />
+            <div className="orbit orbit-two" />
+            <span className="art-spark spark-one">+</span>
+            <span className="art-spark spark-two">+</span>
+            <div className="art-dot dot-one" />
+            <div className="art-dot dot-two" />
+            <div className="phone-halo" />
+            <div className="phone-wrap">
+              <img
+                className="hero-phone"
+                src={HeroScreenshot}
+                alt="Aegis on Android showing a neatly organized vault of two-step verification codes"
+                width="947"
+                height="2000"
+                loading="eager"
+              />
+            </div>
+            <div className="security-badge">
+              <span className="badge-icon">
+                <ShieldCheck size={23} />
+              </span>
+              <span>
+                <strong>Safe in your hands.</strong>
+                <small>Encrypted. Private. Yours.</small>
+              </span>
+              <span className="badge-check">
+                <Check size={12} />
+              </span>
+            </div>
+            <div className="offline-tag">
+              <WifiOff size={15} />
+              <span>Works offline, too.</span>
+            </div>
+            <div className="art-caption">
+              <span /> A LITTLE APP. A STRONGER DEFENSE.
             </div>
           </div>
         </section>
 
-        <p>
-          <a id="faq"></a>
-        </p>
-        <Faq></Faq>
+        <div className="trust-strip">
+          <div className="container trust-inner">
+            <p>
+              Better security.
+              <br />
+              <strong>Zero compromises.</strong>
+            </p>
+            <span>
+              <ShieldCheck /> Encrypted vault
+            </span>
+            <span>
+              <Fingerprint /> Biometric unlock
+            </span>
+            <span>
+              <Code2 /> 100% open source
+            </span>
+            <span>
+              <WifiOff /> Offline by default
+            </span>
+          </div>
+        </div>
 
-        <footer className="border-t border-gray-200 dark:border-gray-800">
-          <div className="overflow-hidden mx-auto max-w-6xl flex-col align-center justify-center px-5 xl:px-0">
-            <div className="flex flex-col items-center pt-8 pb-12 md:flex-row-reverse md:justify-between md:pt-6">
-              <div className="flex items-center space-x-4 mt-6 md:mt-0 text:gray-200">
-                <Icon
-                  icon={siGithub}
-                  label="GitHub"
-                  className="w-5 h-5 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200"
-                  href="https://github.com/beemdevelopment/aegis"
-                />
-                <Icon
-                  icon={siBuymeacoffee}
-                  label="BuyMeACoffee - BeemDevelopment"
-                  className="w-5 h-5 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200"
-                  href="https://buymeacoffee.com/beemdevelopment"
-                />
-                <Icon
-                  icon={siX}
-                  label="X"
-                  className="w-5 h-5 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200"
-                  href="https://x.com/beemdevelopment"
-                />
-                <Icon
-                  icon={siGmail}
-                  label="Email"
-                  className="w-5 h-5 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200"
-                  href="mailto:beemdevelopment@gmail.com"
-                />
-                <span>|</span>
-                <a href="/privacy" className="ml-4 block hover:underline transition text-sm">
-                  <span>Privacy Policy</span>
-                </a>
+        <section
+          className="features-section container section-space"
+          id="features"
+          aria-labelledby="features-title"
+        >
+          <div className="section-heading">
+            <div>
+              <p className="eyebrow">SMALL APP. BIG PEACE OF MIND.</p>
+              <h2 id="features-title">
+                Everything you need.
+                <br />
+                Nothing you don't.
+              </h2>
+            </div>
+            <p>
+              Security shouldn't be complicated.
+              <br />
+              Just thoughtful features that work for you.
+            </p>
+          </div>
+          <div className="feature-grid">
+            {features.map(({ icon: Icon, title, text, label, className }) => (
+              <article className={`feature-card ${className}`} key={title}>
+                <div className="feature-illustration" aria-hidden="true">
+                  {className === "vault-feature" ? (
+                    <div className="vault-visual">
+                      <div className="vault-lock">
+                        <Fingerprint size={44} strokeWidth={1.3} />
+                      </div>
+                      <span>
+                        <span className="status-dot" /> Vault unlocked{" "}
+                        <CheckCheck size={15} />
+                      </span>
+                    </div>
+                  ) : className === "backup-feature" ? (
+                    <div className="backup-visual">
+                      <div>
+                        <span className="file-icon">
+                          <KeyRound size={20} />
+                        </span>
+                        <span>
+                          <strong>aegis-backup.json</strong>
+                          <small>Your next fresh start, sorted.</small>
+                        </span>
+                        <span className="backup-check">
+                          <Check size={15} />
+                        </span>
+                      </div>
+                      <span className="backup-caption">
+                        <Check size={12} /> Backed up. Breathe easy.
+                      </span>
+                    </div>
+                  ) : (
+                    <div className="theme-visual">
+                      <div className="mini-token">
+                        <span className="mini-service">G</span>
+                        <span>
+                          <small>Personal</small>
+                          <strong>482 019</strong>
+                        </span>
+                      </div>
+                      <div className="color-swatches">
+                        <span />
+                        <span />
+                        <span />
+                        <span />
+                        <span>
+                          <Check size={14} />
+                        </span>
+                      </div>
+                    </div>
+                  )}
+                </div>
+                <p className="card-label">
+                  <Icon size={14} />
+                  {label}
+                </p>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section
+          className="open-source-section container"
+          id="open-source"
+          aria-labelledby="open-source-title"
+        >
+          <div className="source-art" aria-hidden="true">
+            <div className="source-orbit" />
+            <div className="source-logo">
+              <Github size={67} strokeWidth={1.2} />
+            </div>
+            <span className="source-float source-float-one">
+              <Code2 size={22} />
+            </span>
+            <span className="source-float source-float-two">
+              <Heart size={19} />
+            </span>
+            <span className="source-label">BUILT IN THE OPEN.</span>
+          </div>
+          <div className="source-copy">
+            <p className="eyebrow">NOT A BLACK BOX.</p>
+            <h2 id="open-source-title">
+              Trust is good.
+              <br />
+              <span>Open source is better.</span>
+            </h2>
+            <p>
+              Your security should never be a secret. Our code is public for
+              anyone to inspect, improve, and learn from. Built by people who
+              care, for people who care.
+            </p>
+            <a href={github} className="text-link">
+              Explore the code on GitHub <ArrowUpRight size={18} />
+            </a>
+          </div>
+          <div className="source-corner" aria-hidden="true">
+            <Sparkles size={26} />
+          </div>
+        </section>
+
+        <section
+          className="getting-started container section-space"
+          aria-labelledby="start-title"
+        >
+          <div className="section-heading">
+            <div>
+              <p className="eyebrow">LESS FRICTION. MORE PROTECTION.</p>
+              <h2 id="start-title">A safer day starts here.</h2>
+            </div>
+            <a href="#download" className="text-link">
+              Let's get you set up <ArrowRight size={17} />
+            </a>
+          </div>
+          <div className="steps">
+            <article>
+              <span className="step-number">01</span>
+              <div className="step-icon">
+                <Smartphone />
               </div>
-
-              <p className="mt-6 text-sm text-gray-500 md:mt-0">
-                &copy; Copyright 2025 Beem Development, all rights reserved.
+              <h3>Make yourself secure.</h3>
+              <p>
+                Download Aegis and create your encrypted vault. Your password
+                keeps the keys.
               </p>
+            </article>
+            <article>
+              <span className="step-number">02</span>
+              <div className="step-icon">
+                <ScanLine />
+              </div>
+              <h3>Scan. Add. Sorted.</h3>
+              <p>
+                Scan a service's QR code to add an account, or import tokens
+                from your old authenticator.
+              </p>
+            </article>
+            <article>
+              <span className="step-number">03</span>
+              <div className="step-icon">
+                <ShieldCheck />
+              </div>
+              <h3>Go on with your day.</h3>
+              <p>
+                Get your verification codes in a tap. Set up a backup, and make
+                peace of mind a habit.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section
+          className="reviews-section"
+          id="reviews"
+          aria-labelledby="reviews-title"
+        >
+          <div className="container">
+            <div className="reviews-heading">
+              <p className="eyebrow">A LITTLE LOVE FROM OUR COMMUNITY</p>
+              <h2 id="reviews-title">Don't just take our word for it.</h2>
+            </div>
+            <div className="review-grid">
+              {[reviews[0], reviews[9], reviews[11]].map((review) => (
+                <figure className="review-card" key={review.text}>
+                  <div className="review-stars" aria-label="5 out of 5 stars">
+                    {Array.from({ length: 5 }, (_, i) => (
+                      <Star key={i} size={14} fill="currentColor" />
+                    ))}
+                  </div>
+                  <blockquote>{review.text}</blockquote>
+                  <figcaption>
+                    <span className="review-avatar">
+                      <Heart size={15} />
+                    </span>
+                    <span>
+                      Aegis user
+                      <small>
+                        Google Play review &middot; {review.date.getFullYear()}
+                      </small>
+                    </span>
+                    <StoreIcon store="play" />
+                  </figcaption>
+                </figure>
+              ))}
             </div>
           </div>
-        </footer>
-      </div>
-    </>
+        </section>
+
+        <section
+          className="faq-section container section-space"
+          id="faq"
+          aria-labelledby="faq-title"
+        >
+          <div className="faq-heading">
+            <p className="eyebrow">A FEW GOOD QUESTIONS</p>
+            <h2 id="faq-title">A little clarity.</h2>
+            <p>
+              Still curious about something?
+              <br />
+              We're happy to help.
+            </p>
+            <a className="text-link" href={`${github}/issues`}>
+              Talk to us <ArrowUpRight size={16} />
+            </a>
+          </div>
+          <div className="faq-list">
+            {faqs.map((faq) => (
+              <details key={faq.question}>
+                <summary>
+                  {faq.question}
+                  <ChevronDown size={18} />
+                </summary>
+                <div className="faq-answer">{faq.answer}</div>
+              </details>
+            ))}
+          </div>
+        </section>
+
+        <section
+          className="download-section container"
+          id="download"
+          aria-labelledby="download-title"
+        >
+          <div className="download-symbol" aria-hidden="true">
+            <img src="/aegis.svg" alt="" />
+          </div>
+          <p className="eyebrow">YOUR DIGITAL LIFE. BETTER PROTECTED.</p>
+          <h2 id="download-title">
+            Keep your keys.
+            <br />
+            Lose the worry.
+          </h2>
+          <p>
+            A little extra security is a good thing.
+            <br />
+            Start with Aegis. Free, today and always.
+          </p>
+          <div className="store-buttons">
+            <a className="button" href={playStore}>
+              <StoreIcon store="play" /> Get it on Google Play{" "}
+              <ArrowUpRight size={16} />
+            </a>
+            <a className="button button-outline" href={fdroid}>
+              <StoreIcon store="fdroid" /> F-Droid
+            </a>
+          </div>
+          <a className="apk-link" href={`${github}/releases`}>
+            Prefer an APK? Download from GitHub <ArrowUpRight size={13} />
+          </a>
+          <span
+            className="download-decoration decoration-one"
+            aria-hidden="true"
+          >
+            +
+          </span>
+          <span
+            className="download-decoration decoration-two"
+            aria-hidden="true"
+          >
+            +
+          </span>
+        </section>
+      </main>
+
+      <footer className="site-footer container">
+        <div className="footer-main">
+          <div>
+            <a href="#" className="brand">
+              <img src="/aegis.svg" alt="" width="30" height="27" />
+              <span>
+                aegis<span className="brand-dot">.</span>
+              </span>
+            </a>
+            <p>Your keys. In good hands. Yours.</p>
+          </div>
+          <nav aria-label="Footer navigation">
+            <a href={github}>
+              GitHub <ArrowUpRight size={13} />
+            </a>
+            <a href="/privacy">Privacy policy</a>
+            <a href="mailto:beemdevelopment+support@gmail.com">Get in touch</a>
+            <a href="https://www.buymeacoffee.com/beemdevelopment">
+              Buy us a coffee <Heart size={13} />
+            </a>
+          </nav>
+        </div>
+        <div className="footer-bottom">
+          <p>
+            Made with care by{" "}
+            <a href="https://github.com/beemdevelopment">Beem Development</a>.
+          </p>
+          <span>Free. Open source. Independently built.</span>
+          <a href="#" aria-label="Back to top">
+            Back to top <ArrowDown size={13} />
+          </a>
+        </div>
+      </footer>
+    </div>
   );
 }
