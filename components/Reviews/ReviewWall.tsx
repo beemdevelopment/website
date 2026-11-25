@@ -24,13 +24,39 @@ export default function ReviewWall() {
           <p>
             A selection of five-star reviews from our Google Play community.
           </p>
+          {sliding && (
+            <p className="review-motion-hint" aria-live="polite">
+              {paused ? "Playback paused." : "Hover to pause."} Click or tap a
+              card to {paused ? "resume playback" : "keep it paused"}.
+            </p>
+          )}
         </div>
       </div>
       <p className="sr-only" id="review-instructions">
-        Reviews pause when hovered or focused. Press Space while a row is
-        focused to pause or resume playback.
+        Keyboard focus switches reviews to a static, scrollable list. Press
+        Space on a row to toggle automatic playback after focus leaves.
       </p>
-      <div className="review-rows" id="review-rows">
+      <div
+        className="review-rows"
+        id="review-rows"
+        onClick={(event) => {
+          if (
+            sliding &&
+            !(event.target instanceof Element && event.target.closest("a"))
+          ) {
+            setPaused((value) => !value);
+          }
+        }}
+        onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget)) {
+            event.currentTarget
+              .querySelectorAll(".review-row")
+              .forEach((row) => {
+                row.scrollLeft = 0;
+              });
+          }
+        }}
+      >
         {rows.map((row, rowIndex) => (
           <div
             className="review-row"
@@ -38,11 +64,16 @@ export default function ReviewWall() {
             role="region"
             aria-label={`User reviews, row ${rowIndex + 1}`}
             aria-describedby="review-instructions"
+            aria-keyshortcuts={sliding ? "Space" : undefined}
             tabIndex={0}
             onKeyDown={(event) => {
-              if (event.key === " " && event.target === event.currentTarget) {
+              if (
+                sliding &&
+                event.key === " " &&
+                event.target === event.currentTarget
+              ) {
                 event.preventDefault();
-                setPaused(!paused);
+                setPaused((value) => !value);
               }
             }}
           >

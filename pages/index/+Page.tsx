@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ArrowDown,
   ArrowDownToLine,
@@ -140,6 +140,7 @@ function StoreIcon({ store }: { store: "play" | "fdroid" }) {
 function Page() {
   const [dark, setDark] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     try {
@@ -164,7 +165,16 @@ function Page() {
       <a className="skip-link" href="#main">
         Skip to content
       </a>
-      <header className="site-header">
+      <header
+        className="site-header"
+        onKeyDown={(event) => {
+          if (event.key === "Escape" && menuOpen) {
+            event.preventDefault();
+            setMenuOpen(false);
+            menuButtonRef.current?.focus();
+          }
+        }}
+      >
         <div className="container header-inner">
           <a href="#" className="brand" aria-label="Aegis home">
             <img src="/aegis.svg" alt="" width="34" height="31" />
@@ -199,6 +209,7 @@ function Page() {
               Download <ArrowDownToLine size={15} />
             </a>
             <button
+              ref={menuButtonRef}
               className="icon-button menu-button"
               aria-label={menuOpen ? "Close navigation" : "Open navigation"}
               aria-expanded={menuOpen}

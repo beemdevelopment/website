@@ -522,6 +522,9 @@ html {
   gap: 60px;
   padding: 66px;
 }
+.open-source-section :focus-visible {
+  outline-color: #96b7ff;
+}
 .source-copy {
   align-self: center;
 }
@@ -694,6 +697,10 @@ html {
   color: var(--muted);
   margin: 16px 0 0;
 }
+.reviews-heading .review-motion-hint {
+  margin-top: 8px;
+  font-size: 11px;
+}
 .review-rows {
   display: grid;
   gap: 18px;
@@ -734,9 +741,19 @@ html {
   animation-direction: reverse;
 }
 .reviews-section[data-paused="true"] .review-track,
-.review-rows:hover .review-track,
-.review-rows:focus-within .review-track {
+.review-rows:hover .review-track {
   animation-play-state: paused;
+}
+/* Untransformed rows let the browser scroll keyboard-focused links into view. */
+.review-rows:has(:focus-visible) .review-track {
+  animation: none;
+}
+.review-rows:has(:focus-visible) .review-group[aria-hidden="true"] {
+  display: none;
+}
+.is-sliding .review-rows:has(:focus-visible) .review-row {
+  mask-image: none;
+  scrollbar-width: thin;
 }
 .reviews-section:not(.is-sliding) .review-rows {
   width: min(1280px, calc(100% - 40px));
@@ -1512,7 +1529,8 @@ html {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .review-group[aria-hidden="true"] {
+  .review-group[aria-hidden="true"],
+  .review-motion-hint {
     display: none;
   }
   .is-sliding .review-row {
