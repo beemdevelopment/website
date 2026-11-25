@@ -44,9 +44,7 @@ export default function ReviewWall() {
       <div className="container reviews-heading">
         <div>
           <h2 id="reviews-title">What our users say.</h2>
-          <p>
-            A selection of five-star reviews from our Google Play community.
-          </p>
+          <p>Some of our best reviews on Google Play.</p>
           {sliding && (
             <p className="review-motion-hint" aria-live="polite">
               {paused ? "Playback paused." : "Hover to pause."} Click or tap a
