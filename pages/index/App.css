@@ -790,6 +790,17 @@ html {
   line-height: 1.9;
   margin: 22px 0 26px;
 }
+.review-card mark {
+  background: #dbe8ff;
+  color: inherit;
+  padding: 0 0.08em;
+  border-radius: 2px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.night .review-card mark {
+  background: #2a4168;
+}
 .review-card figcaption {
   display: flex;
   align-items: center;

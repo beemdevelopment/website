@@ -1,6 +1,29 @@
 import { useState } from "react";
 import { ShieldCheck, Star } from "lucide-react";
-import { reviews } from "../../data/reviews";
+import { reviews, type Review } from "../../data/reviews";
+
+function ReviewQuote({
+  text,
+  highlights,
+}: Pick<Review, "text" | "highlights">) {
+  const phrases = highlights.filter(Boolean);
+  if (!phrases.length) return <>{text}</>;
+
+  const pattern = new RegExp(
+    `(${phrases.map((phrase) => phrase.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})`,
+    "g",
+  );
+
+  return (
+    <>
+      {text
+        .split(pattern)
+        .map((part, index) =>
+          phrases.includes(part) ? <mark key={index}>{part}</mark> : part,
+        )}
+    </>
+  );
+}
 
 export default function ReviewWall() {
   const [paused, setPaused] = useState(false);
@@ -100,7 +123,12 @@ export default function ReviewWall() {
                           />
                         ))}
                       </div>
-                      <blockquote>{review.text}</blockquote>
+                      <blockquote>
+                        <ReviewQuote
+                          text={review.text}
+                          highlights={review.highlights}
+                        />
+                      </blockquote>
                       <figcaption>
                         <span className="review-avatar">
                           <ShieldCheck size={15} />
