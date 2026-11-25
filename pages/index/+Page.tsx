@@ -240,16 +240,15 @@ function Page() {
                 <StoreIcon store="fdroid" /> F-Droid
               </a>
             </div>
-            <div className="hero-footnote">
-              <span>
-                <Check size={14} /> Free and open source
-              </span>
-              <span>
-                <Check size={14} /> No ads
-              </span>
-              <span>
-                <Check size={14} /> No account required
-              </span>
+            <div className="privacy-note">
+              <ShieldCheck size={18} aria-hidden="true" />
+              <p>
+                No account required. No ads. No data collection.
+                <a href="/privacy">
+                  Read our privacy policy{" "}
+                  <ArrowUpRight size={12} aria-hidden="true" />
+                </a>
+              </p>
             </div>
             <div
               className="hero-metrics"
@@ -412,6 +411,13 @@ function Page() {
             <a href={github} className="text-link">
               Explore the code on GitHub <ArrowUpRight size={18} />
             </a>
+            <a
+              href={`${github}/blob/master/docs/vault.md`}
+              className="security-design-link"
+            >
+              Read about our security design{" "}
+              <ArrowUpRight size={13} aria-hidden="true" />
+            </a>
           </div>
           <div className="source-project">
             <div className="repository-heading">
@@ -445,6 +451,9 @@ function Page() {
               </a>
               <a href={`${github}/issues`}>
                 Issues & feature requests <ArrowUpRight size={17} />
+              </a>
+              <a href="https://crowdin.com/project/aegis-authenticator">
+                Help translate Aegis <ArrowUpRight size={17} />
               </a>
             </nav>
             <span className="repository-footer">
@@ -582,11 +591,7 @@ function Page() {
           <div className="footer-credit">
             <p>
               Created by <a href="https://github.com/alexbakker">Alex Bakker</a>{" "}
-              and{" "}
-              <a href="https://github.com/michaelschattgen">
-                Michael Schattgen
-              </a>
-              .
+              and <a href="https://schattgen.nl">Michael Schattgen</a>.
             </p>
             <p>
               The independent developers behind{" "}
