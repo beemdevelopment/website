@@ -218,14 +218,11 @@ function Page() {
               Open-source authentication for Android <ArrowUpRight size={13} />
             </a>
             <h1 id="hero-title">
-              Your security.
+              Aegis
               <br />
-              <span>
-                Under your
-                <br />
-                control.
-              </span>
+              <span>Authenticator</span>
             </h1>
+            <p className="hero-tagline">Your security. Under your control.</p>
             <p className="hero-description">
               Aegis is a free, open-source authenticator for Android. Keep your
               verification codes in an encrypted vault, with backups and full
