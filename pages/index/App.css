@@ -250,8 +250,10 @@ html {
   color: var(--accent);
 }
 .hero-metrics {
-  display: flex;
-  gap: 34px;
+  --metric-gap: clamp(10px, 2vw, 24px);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--metric-gap);
   margin-top: 32px;
 }
 .hero-metrics > a {
@@ -260,7 +262,7 @@ html {
 }
 .hero-metrics > a + a {
   border-left: 1px solid var(--line);
-  padding-left: 34px;
+  padding-left: var(--metric-gap);
 }
 .hero-metrics strong {
   font-size: 33px;
@@ -278,6 +280,9 @@ html {
   gap: 6px;
   font-size: 11px;
   color: var(--muted);
+}
+.hero-metrics > a > span > svg {
+  flex-shrink: 0;
 }
 .hero-metrics a:hover strong {
   color: var(--accent);
@@ -1265,11 +1270,8 @@ html {
     margin-top: 19px;
   }
   .hero-metrics {
-    gap: 25px;
+    --metric-gap: 10px;
     margin-top: 29px;
-  }
-  .hero-metrics > a + a {
-    padding-left: 25px;
   }
   .hero-metrics strong {
     font-size: 30px;

@@ -12,6 +12,7 @@ import {
   Heart,
   LockKeyhole,
   Menu,
+  MessageSquare,
   Moon,
   Palette,
   ScanLine,
@@ -269,6 +270,15 @@ function Page() {
                 </strong>
                 <span>
                   <ArrowDownToLine size={14} /> Google Play downloads
+                </span>
+              </a>
+              <a href={playStore}>
+                <strong>
+                  6k<span>+</span>
+                </strong>
+                <span>
+                  <MessageSquare size={14} aria-hidden="true" /> Google Play
+                  reviews
                 </span>
               </a>
               <a href={`${github}/stargazers`}>
