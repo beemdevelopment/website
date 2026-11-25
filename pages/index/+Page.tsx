@@ -5,13 +5,11 @@ import {
   ArrowRight,
   ArrowUpRight,
   Check,
-  CheckCheck,
   ChevronDown,
   Code2,
   Fingerprint,
   Github,
   Heart,
-  KeyRound,
   LockKeyhole,
   Menu,
   Moon,
@@ -19,15 +17,16 @@ import {
   ScanLine,
   ShieldCheck,
   Smartphone,
-  Sparkles,
   Star,
   Sun,
   WifiOff,
   X,
 } from "lucide-react";
 import { siGoogleplay, siFdroid } from "simple-icons/icons";
+// @ts-expect-error The package's types omit the named export needed for Node SSR.
+import { QRCode } from "react-qr-code";
 import HeroScreenshot from "../../assets/screenshots/hero.png";
-import { reviews } from "../../data/reviews";
+import ReviewWall from "../../components/Reviews/ReviewWall";
 import "./App.css";
 
 export { Page };
@@ -40,24 +39,24 @@ const fdroid = "https://f-droid.org/packages/com.beemdevelopment.aegis/";
 const features = [
   {
     icon: LockKeyhole,
-    title: "A vault. Not just an app.",
-    text: "Keep your tokens encrypted at rest. Only you can open your vault with your password or biometric unlock.",
-    label: "SECURE BY DESIGN",
-    className: "vault-feature",
+    title: "Protected at rest. Ready when you are.",
+    text: "Your tokens stay in an encrypted vault on your device. Unlock with your password or biometrics, without compromising everyday convenience.",
+    label: "Encrypted vault",
+    details: ["Password protection", "Biometric unlock"],
   },
   {
     icon: ArrowDownToLine,
-    title: "Your tokens. Your choice.",
-    text: "Switch phones, not authenticators. Import from other apps, export your tokens, and set up automatic backups.",
-    label: "NO LOCK-IN",
-    className: "backup-feature",
+    title: "Change devices. Keep your access.",
+    text: "Import from other authenticators, export your vault, and enable automatic backups. You decide where your data goes, now and in the future.",
+    label: "Backups and portability",
+    details: ["Automatic backups", "Import and export"],
   },
   {
     icon: Palette,
-    title: "Make yourself at home.",
-    text: "Find your accounts at a glance with custom icons, groups, and flexible views. Light, dark, or Material You: make it yours.",
-    label: "PERSONAL BY DEFAULT",
-    className: "theme-feature",
+    title: "Built for the way you use Android.",
+    text: "Organize accounts with groups and custom icons. Choose the layout and theme that work for you, with native support for Material You.",
+    label: "Made for Android",
+    details: ["Custom icons and groups", "Material You"],
   },
 ];
 
@@ -110,9 +109,9 @@ const faqs = [
     question: "How can I report a bug or support the project?",
     answer: (
       <>
-        We build Aegis in our spare time and welcome your help. Report bugs and
-        suggest features on <a href={`${github}/issues`}>GitHub</a>, contribute
-        code or translations, or{" "}
+        Aegis is an independently developed, open-source project. Report bugs
+        and suggest features on <a href={`${github}/issues`}>GitHub</a>,
+        contribute code or translations, or{" "}
         <a href="https://www.buymeacoffee.com/beemdevelopment">
           buy us a coffee
         </a>
@@ -169,9 +168,7 @@ function Page() {
         <div className="container header-inner">
           <a href="#" className="brand" aria-label="Aegis home">
             <img src="/aegis.svg" alt="" width="34" height="31" />
-            <span>
-              aegis<span className="brand-dot">.</span>
-            </span>
+            <span>Aegis</span>
           </a>
           <nav
             className={`main-nav${menuOpen ? " is-open" : ""}`}
@@ -179,13 +176,13 @@ function Page() {
             aria-label="Main navigation"
           >
             <a href="#features" onClick={() => setMenuOpen(false)}>
-              Why Aegis?
+              Features
             </a>
             <a href="#open-source" onClick={() => setMenuOpen(false)}>
               Open source <ArrowUpRight size={13} />
             </a>
             <a href="#faq" onClick={() => setMenuOpen(false)}>
-              FAQs
+              Support
             </a>
           </nav>
           <div className="header-actions">
@@ -199,7 +196,7 @@ function Page() {
               {dark ? <Sun size={19} /> : <Moon size={19} />}
             </button>
             <a className="button button-small" href="#download">
-              Get Aegis <ArrowDownToLine size={15} />
+              Download <ArrowDownToLine size={15} />
             </a>
             <button
               className="icon-button menu-button"
@@ -218,20 +215,21 @@ function Page() {
         <section className="hero container" aria-labelledby="hero-title">
           <div className="hero-copy">
             <a href={github} className="eyebrow-pill">
-              <span className="status-dot" /> OPEN SOURCE. ALWAYS.{" "}
-              <ArrowUpRight size={13} />
+              Open-source authentication for Android <ArrowUpRight size={13} />
             </a>
             <h1 id="hero-title">
-              Your accounts.
+              Your security.
               <br />
-              Your keys.
-              <br />
-              <span>Your peace of mind.</span>
+              <span>
+                Under your
+                <br />
+                control.
+              </span>
             </h1>
             <p className="hero-description">
-              A little extra security. A lot less worry. Aegis is the free,
-              secure, and open-source authenticator for Android that puts you in
-              control.
+              Aegis is a free, open-source authenticator for Android. Keep your
+              verification codes in an encrypted vault, with backups and full
+              control over your accounts.
             </p>
             <div className="store-buttons">
               <a href={playStore} className="button">
@@ -244,24 +242,65 @@ function Page() {
             </div>
             <div className="hero-footnote">
               <span>
-                <Check size={14} /> Free forever
+                <Check size={14} /> Free and open source
               </span>
               <span>
                 <Check size={14} /> No ads
               </span>
               <span>
-                <Check size={14} /> No account needed
+                <Check size={14} /> No account required
               </span>
+            </div>
+            <div
+              className="hero-metrics"
+              role="group"
+              aria-label="Aegis in numbers"
+            >
+              <a href={playStore}>
+                <strong>
+                  1M<span>+</span>
+                </strong>
+                <span>
+                  <ArrowDownToLine size={14} /> Google Play downloads
+                </span>
+              </a>
+              <a href={`${github}/stargazers`}>
+                <strong>
+                  13k<span>+</span>
+                </strong>
+                <span>
+                  <Star size={14} /> GitHub stars
+                </span>
+              </a>
             </div>
           </div>
           <div className="hero-art">
-            <div className="orbit orbit-one" />
-            <div className="orbit orbit-two" />
-            <span className="art-spark spark-one">+</span>
-            <span className="art-spark spark-two">+</span>
-            <div className="art-dot dot-one" />
-            <div className="art-dot dot-two" />
-            <div className="phone-halo" />
+            <svg
+              className="hero-ring"
+              viewBox="0 0 558 558"
+              fill="none"
+              aria-hidden="true"
+            >
+              <defs>
+                <linearGradient
+                  id="hero-ring-gradient"
+                  x1="79"
+                  y1="16"
+                  x2="105"
+                  y2="237"
+                  gradientUnits="userSpaceOnUse"
+                >
+                  <stop stopColor="#13B5C8" />
+                  <stop offset="1" stopColor="#13B5C8" stopOpacity="0" />
+                </linearGradient>
+              </defs>
+              <circle cx="279" cy="279" r="278" stroke="#13B5C8" opacity=".2" />
+              <path
+                d="M1 279C1 125.465 125.465 1 279 1"
+                stroke="url(#hero-ring-gradient)"
+                strokeLinecap="round"
+              />
+            </svg>
             <div className="phone-wrap">
               <img
                 className="hero-phone"
@@ -272,34 +311,30 @@ function Page() {
                 loading="eager"
               />
             </div>
-            <div className="security-badge">
-              <span className="badge-icon">
-                <ShieldCheck size={23} />
-              </span>
-              <span>
-                <strong>Safe in your hands.</strong>
-                <small>Encrypted. Private. Yours.</small>
-              </span>
-              <span className="badge-check">
-                <Check size={12} />
-              </span>
-            </div>
-            <div className="offline-tag">
-              <WifiOff size={15} />
-              <span>Works offline, too.</span>
-            </div>
-            <div className="art-caption">
-              <span /> A LITTLE APP. A STRONGER DEFENSE.
-            </div>
+            <a
+              className="hero-qr"
+              href={playStore}
+              aria-label="Scan this QR code to download Aegis from Google Play"
+              title="Scan to download Aegis"
+            >
+              <QRCode
+                value={playStore}
+                size={88}
+                level="M"
+                bgColor="#ffffff"
+                fgColor="#000000"
+                aria-hidden="true"
+              />
+            </a>
           </div>
         </section>
 
         <div className="trust-strip">
           <div className="container trust-inner">
             <p>
-              Better security.
+              Built around
               <br />
-              <strong>Zero compromises.</strong>
+              <strong>your privacy.</strong>
             </p>
             <span>
               <ShieldCheck /> Encrypted vault
@@ -323,78 +358,35 @@ function Page() {
         >
           <div className="section-heading">
             <div>
-              <p className="eyebrow">SMALL APP. BIG PEACE OF MIND.</p>
               <h2 id="features-title">
-                Everything you need.
+                Built to keep your
                 <br />
-                Nothing you don't.
+                accounts secure.
               </h2>
             </div>
             <p>
-              Security shouldn't be complicated.
-              <br />
-              Just thoughtful features that work for you.
+              Strong security is only useful if it works for you. Aegis brings
+              protection, portability, and a native Android experience together
+              in one place.
             </p>
           </div>
           <div className="feature-grid">
-            {features.map(({ icon: Icon, title, text, label, className }) => (
-              <article className={`feature-card ${className}`} key={title}>
-                <div className="feature-illustration" aria-hidden="true">
-                  {className === "vault-feature" ? (
-                    <div className="vault-visual">
-                      <div className="vault-lock">
-                        <Fingerprint size={44} strokeWidth={1.3} />
-                      </div>
-                      <span>
-                        <span className="status-dot" /> Vault unlocked{" "}
-                        <CheckCheck size={15} />
-                      </span>
-                    </div>
-                  ) : className === "backup-feature" ? (
-                    <div className="backup-visual">
-                      <div>
-                        <span className="file-icon">
-                          <KeyRound size={20} />
-                        </span>
-                        <span>
-                          <strong>aegis-backup.json</strong>
-                          <small>Your next fresh start, sorted.</small>
-                        </span>
-                        <span className="backup-check">
-                          <Check size={15} />
-                        </span>
-                      </div>
-                      <span className="backup-caption">
-                        <Check size={12} /> Backed up. Breathe easy.
-                      </span>
-                    </div>
-                  ) : (
-                    <div className="theme-visual">
-                      <div className="mini-token">
-                        <span className="mini-service">G</span>
-                        <span>
-                          <small>Personal</small>
-                          <strong>482 019</strong>
-                        </span>
-                      </div>
-                      <div className="color-swatches">
-                        <span />
-                        <span />
-                        <span />
-                        <span />
-                        <span>
-                          <Check size={14} />
-                        </span>
-                      </div>
-                    </div>
-                  )}
+            {features.map(({ icon: Icon, title, text, label, details }) => (
+              <article className="feature-card" key={title}>
+                <div className="feature-top">
+                  <Icon size={30} strokeWidth={1.4} />
                 </div>
-                <p className="card-label">
-                  <Icon size={14} />
-                  {label}
-                </p>
+                <p className="card-label">{label}</p>
                 <h3>{title}</h3>
                 <p>{text}</p>
+                <ul className="feature-details">
+                  {details.map((detail) => (
+                    <li key={detail}>
+                      <Check size={14} />
+                      {detail}
+                    </li>
+                  ))}
+                </ul>
               </article>
             ))}
           </div>
@@ -405,37 +397,60 @@ function Page() {
           id="open-source"
           aria-labelledby="open-source-title"
         >
-          <div className="source-art" aria-hidden="true">
-            <div className="source-orbit" />
-            <div className="source-logo">
-              <Github size={67} strokeWidth={1.2} />
-            </div>
-            <span className="source-float source-float-one">
-              <Code2 size={22} />
-            </span>
-            <span className="source-float source-float-two">
-              <Heart size={19} />
-            </span>
-            <span className="source-label">BUILT IN THE OPEN.</span>
-          </div>
           <div className="source-copy">
-            <p className="eyebrow">NOT A BLACK BOX.</p>
+            <p className="eyebrow">Open source</p>
             <h2 id="open-source-title">
-              Trust is good.
+              Security you can
               <br />
-              <span>Open source is better.</span>
+              <span>see for yourself.</span>
             </h2>
             <p>
-              Your security should never be a secret. Our code is public for
-              anyone to inspect, improve, and learn from. Built by people who
-              care, for people who care.
+              Aegis is developed in public. Anyone can read the source code,
+              report an issue, or contribute an improvement. More than 13,000
+              people have starred the project on GitHub.
             </p>
             <a href={github} className="text-link">
               Explore the code on GitHub <ArrowUpRight size={18} />
             </a>
           </div>
-          <div className="source-corner" aria-hidden="true">
-            <Sparkles size={26} />
+          <div className="source-project">
+            <div className="repository-heading">
+              <Github size={28} />
+              <span>
+                beemdevelopment <span>/ Aegis</span>
+              </span>
+              <span className="public-label">Public</span>
+            </div>
+            <p>
+              A free, secure and open source app for Android to manage your
+              2-step verification tokens.
+            </p>
+            <div className="repository-tags">
+              <span>
+                <span className="language-dot" /> Java
+              </span>
+              <span>
+                <Code2 size={14} /> Open source
+              </span>
+              <span>
+                <Star size={14} /> 13k+ stars
+              </span>
+            </div>
+            <nav aria-label="Project resources">
+              <a href={github}>
+                Source code <ArrowUpRight size={17} />
+              </a>
+              <a href={`${github}/releases`}>
+                Releases & changelog <ArrowUpRight size={17} />
+              </a>
+              <a href={`${github}/issues`}>
+                Issues & feature requests <ArrowUpRight size={17} />
+              </a>
+            </nav>
+            <span className="repository-footer">
+              <span className="status-dot" /> Community developed. Independently
+              maintained.
+            </span>
           </div>
         </section>
 
@@ -445,11 +460,10 @@ function Page() {
         >
           <div className="section-heading">
             <div>
-              <p className="eyebrow">LESS FRICTION. MORE PROTECTION.</p>
-              <h2 id="start-title">A safer day starts here.</h2>
+              <h2 id="start-title">Get started with Aegis.</h2>
             </div>
             <a href="#download" className="text-link">
-              Let's get you set up <ArrowRight size={17} />
+              Download Aegis <ArrowRight size={17} />
             </a>
           </div>
           <div className="steps">
@@ -458,10 +472,10 @@ function Page() {
               <div className="step-icon">
                 <Smartphone />
               </div>
-              <h3>Make yourself secure.</h3>
+              <h3>Create your vault</h3>
               <p>
-                Download Aegis and create your encrypted vault. Your password
-                keeps the keys.
+                Install Aegis and choose a strong password to protect your
+                encrypted vault.
               </p>
             </article>
             <article>
@@ -469,7 +483,7 @@ function Page() {
               <div className="step-icon">
                 <ScanLine />
               </div>
-              <h3>Scan. Add. Sorted.</h3>
+              <h3>Add your accounts</h3>
               <p>
                 Scan a service's QR code to add an account, or import tokens
                 from your old authenticator.
@@ -480,51 +494,16 @@ function Page() {
               <div className="step-icon">
                 <ShieldCheck />
               </div>
-              <h3>Go on with your day.</h3>
+              <h3>Back up. Stay in control.</h3>
               <p>
-                Get your verification codes in a tap. Set up a backup, and make
-                peace of mind a habit.
+                Set up automatic backups, then access your verification codes
+                whenever you need them. Even offline.
               </p>
             </article>
           </div>
         </section>
 
-        <section
-          className="reviews-section"
-          id="reviews"
-          aria-labelledby="reviews-title"
-        >
-          <div className="container">
-            <div className="reviews-heading">
-              <p className="eyebrow">A LITTLE LOVE FROM OUR COMMUNITY</p>
-              <h2 id="reviews-title">Don't just take our word for it.</h2>
-            </div>
-            <div className="review-grid">
-              {[reviews[0], reviews[9], reviews[11]].map((review) => (
-                <figure className="review-card" key={review.text}>
-                  <div className="review-stars" aria-label="5 out of 5 stars">
-                    {Array.from({ length: 5 }, (_, i) => (
-                      <Star key={i} size={14} fill="currentColor" />
-                    ))}
-                  </div>
-                  <blockquote>{review.text}</blockquote>
-                  <figcaption>
-                    <span className="review-avatar">
-                      <Heart size={15} />
-                    </span>
-                    <span>
-                      Aegis user
-                      <small>
-                        Google Play review &middot; {review.date.getFullYear()}
-                      </small>
-                    </span>
-                    <StoreIcon store="play" />
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
-          </div>
-        </section>
+        <ReviewWall />
 
         <section
           className="faq-section container section-space"
@@ -532,15 +511,10 @@ function Page() {
           aria-labelledby="faq-title"
         >
           <div className="faq-heading">
-            <p className="eyebrow">A FEW GOOD QUESTIONS</p>
-            <h2 id="faq-title">A little clarity.</h2>
-            <p>
-              Still curious about something?
-              <br />
-              We're happy to help.
-            </p>
+            <h2 id="faq-title">Frequently asked questions</h2>
+            <p>Everything else you need to know before making the switch.</p>
             <a className="text-link" href={`${github}/issues`}>
-              Talk to us <ArrowUpRight size={16} />
+              Visit the issue tracker <ArrowUpRight size={16} />
             </a>
           </div>
           <div className="faq-list">
@@ -564,16 +538,10 @@ function Page() {
           <div className="download-symbol" aria-hidden="true">
             <img src="/aegis.svg" alt="" />
           </div>
-          <p className="eyebrow">YOUR DIGITAL LIFE. BETTER PROTECTED.</p>
-          <h2 id="download-title">
-            Keep your keys.
-            <br />
-            Lose the worry.
-          </h2>
+          <h2 id="download-title">Get Aegis Authenticator.</h2>
           <p>
-            A little extra security is a good thing.
-            <br />
-            Start with Aegis. Free, today and always.
+            Get Aegis Authenticator for Android. Free, open source, and built
+            around you.
           </p>
           <div className="store-buttons">
             <a className="button" href={playStore}>
@@ -587,18 +555,6 @@ function Page() {
           <a className="apk-link" href={`${github}/releases`}>
             Prefer an APK? Download from GitHub <ArrowUpRight size={13} />
           </a>
-          <span
-            className="download-decoration decoration-one"
-            aria-hidden="true"
-          >
-            +
-          </span>
-          <span
-            className="download-decoration decoration-two"
-            aria-hidden="true"
-          >
-            +
-          </span>
         </section>
       </main>
 
@@ -607,11 +563,9 @@ function Page() {
           <div>
             <a href="#" className="brand">
               <img src="/aegis.svg" alt="" width="30" height="27" />
-              <span>
-                aegis<span className="brand-dot">.</span>
-              </span>
+              <span>Aegis</span>
             </a>
-            <p>Your keys. In good hands. Yours.</p>
+            <p>Independent security. Built for Android.</p>
           </div>
           <nav aria-label="Footer navigation">
             <a href={github}>
@@ -620,15 +574,25 @@ function Page() {
             <a href="/privacy">Privacy policy</a>
             <a href="mailto:beemdevelopment+support@gmail.com">Get in touch</a>
             <a href="https://www.buymeacoffee.com/beemdevelopment">
-              Buy us a coffee <Heart size={13} />
+              Support the project <Heart size={13} />
             </a>
           </nav>
         </div>
         <div className="footer-bottom">
-          <p>
-            Made with care by{" "}
-            <a href="https://github.com/beemdevelopment">Beem Development</a>.
-          </p>
+          <div className="footer-credit">
+            <p>
+              Created by <a href="https://github.com/alexbakker">Alex Bakker</a>{" "}
+              and{" "}
+              <a href="https://github.com/michaelschattgen">
+                Michael Schattgen
+              </a>
+              .
+            </p>
+            <p>
+              The independent developers behind{" "}
+              <a href="https://github.com/beemdevelopment">Beem Development</a>.
+            </p>
+          </div>
           <span>Free. Open source. Independently built.</span>
           <a href="#" aria-label="Back to top">
             Back to top <ArrowDown size={13} />

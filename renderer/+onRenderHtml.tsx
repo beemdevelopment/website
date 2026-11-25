@@ -23,7 +23,7 @@ const onRenderHtml: OnRenderHtmlAsync = async (pageContext): ReturnType<OnRender
     <html lang="en">
     <head>
       <meta charset="UTF-8" />
-      <meta name="theme-color" content="#fcfbf8" />
+      <meta name="theme-color" content="#fafbfd" />
       <link rel="icon" type="image/png" href="${Icon}" />
       <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       <link rel="stylesheet" href="https://rsms.me/inter/inter.css">

@@ -2,92 +2,110 @@ export class Review {
   text: string;
   stars: number;
   date: Date;
+  author: string;
+  url: string;
   highlights: string[] = [];
 
-  constructor(text: string, stars: number, date: string, highlights?: string[]) {
+  constructor(
+    text: string,
+    stars: number,
+    date: string,
+    author: string,
+    url: string,
+  ) {
     this.text = text;
     this.stars = stars;
     this.date = new Date(date);
-
-    if (highlights != null) {
-      this.highlights = highlights;
-    }
+    this.author = author;
+    this.url = url;
   }
 }
 
+// Selected five-star Google Play reviews, retrieved on 2026-11-25 (en, US).
+// Quotes are unedited; each permalink identifies the original public review.
 export const reviews: Review[] = [
   new Review(
-    "Switched to Aegis from Authy. I'm blown away by how good and customizable this app is. Love it. A big thank you to the developers.",
+    "Flawless and trustworthy. Works perfectly on my Samsung, easy to use, and backups are flexible and encrypted.",
     5,
-    "2023-09-9",
-    ["good and customizable"]
+    "2026-11-21T07:43:56.780Z",
+    "Kari Tuukkanen",
+    "https://play.google.com/store/apps/details?id=com.beemdevelopment.aegis&reviewId=31dbd2e6-243b-4513-8748-ff7031630c48",
   ),
   new Review(
-    "A completely professional and flawless app. I don't see the slightest flaw in this app and it deserves five stars and a lot of praise. Thanks to the programmers",
+    "Aegis Authenticator is the best app for 2FA on my phone. It's open source and doesn't need an account. My codes stay safe in a locked vault that I open with my fingerprint. I also love that I can lock my backups with a password, giving me complete control over my data.",
     5,
-    "2023-09-17",
-    ["completely professional and flawless", "five stars"]
+    "2026-09-21T04:04:02.523Z",
+    "Panthula Charan Raj",
+    "https://play.google.com/store/apps/details?id=com.beemdevelopment.aegis&reviewId=7609f39f-e0f7-4014-87f0-54a0c148475f",
   ),
   new Review(
-    "User-friendly interface, can import key backups of many other two-factor authenticators. From the authenticators FreeOTP+, Google, Microsoft and andOTP I settled on this one. If the device is rooted, it can import data from other installed authenticators directly.",
+    "I have been using this app for over a year and I'm very happy with it. This is a great 2fa app. Very reliable and runs without any problems.",
     5,
-    "2023-02-20",
-    ["User-friendly interface"]
+    "2026-09-15T22:38:05.580Z",
+    "Colclough Doran",
+    "https://play.google.com/store/apps/details?id=com.beemdevelopment.aegis&reviewId=c0dcfc93-20f1-498d-9951-c9a949497e29",
   ),
   new Review(
-    "Possibility of import and export, all necessary security measures, pleasant appearance and usability, free, no advertising, open source, actively updated. Of all the authentication apps I've used, this is the best.",
+    "Simple and reliable, but still has handy features including a quick panel button. It's also open source, as all security software should be.",
     5,
-    "2023-02-28",
-    ["pleasant appearance and usability", "this is the best"]
+    "2026-09-03T15:31:25.825Z",
+    "Sam",
+    "https://play.google.com/store/apps/details?id=com.beemdevelopment.aegis&reviewId=9decb952-eeab-4bb5-b86e-65434a7c7c1c",
   ),
   new Review(
-    "Very nice interface, much better then andOTP. Thanks for doing opensource projects!",
+    "I've used this app for a few years and it hasn't let me down yet! You can even share your 2fa with another user for the same login which is helpful when 2 ppl use the same account.",
     5,
-    "2023-09-11",
-    ["much better then andOTP"]
+    "2026-09-09T17:03:55.643Z",
+    "David Johnson",
+    "https://play.google.com/store/apps/details?id=com.beemdevelopment.aegis&reviewId=2314dec5-7f48-4388-a890-0a7cdf5e7b34",
   ),
   new Review(
-    "Very good, I'm satisfied with the application. Easy to backup and faster than Google authenticator",
-    4,
-    "2023-09-13",
-    ["Easy to backup and faster than Google authenticator"]
-  ),
-  new Review(
-    "Free. Supports other authentication algorithms beyond SHA1. Has cloud backups. Can export data files. Automatically prompts to enter PIN and biometrics to lock the app. Automatically prompts to enter password to encrypt the backup files.",
-    4,
-    "2023-06-29"
-  ),
-  new Review(
-    "Great app. Google did not allow me to move from one phone to another: It did not recognize my own QR code. But this application recognized it. There are many interface settings and backup!",
+    "Works great and it's FOSS. Not only does it have great usability and support for icon packs and encryption (including biometric unlock), but it also allows you to export your accounts either by showing QR codes for all accounts or by exporting to a JSON file. Much better than any proprietary solution.",
     5,
-    "2020-10-31",
-    ["Great app", "many interface settings"]
+    "2022-09-27T11:16:06.157Z",
+    "Issen",
+    "https://play.google.com/store/apps/details?id=com.beemdevelopment.aegis&reviewId=843538c6-0537-419f-8b7e-8e4b55fee730",
   ),
   new Review(
-    "I especially like that there is import and export. Nice native interface. Lightweight and convenient utility. Class! 👌",
+    "This has been a great app for managing all my MFA tokens, and makes it easy to secure and backup my tokens, in case something were to happen to my phone. I also like how you can customize the way the tokens are displayed, since I find it much faster to read the tokens in 3 sets of 2 digits instead of 2 sets of 3 digits.",
     5,
-    "2019-10-4",
-    ["Nice native interface", "Class! 👌"]
+    "2022-07-20T13:58:45.168Z",
+    "Keefe Kingston",
+    "https://play.google.com/store/apps/details?id=com.beemdevelopment.aegis&reviewId=22131afe-c5d6-4e9f-9d43-3bcd67318761",
   ),
   new Review(
-    "Exactly what I was looking for! It's open source, ad-free, and lets me control my keys. It doesn't suck all my data into the cloud and lock it up like some other authenticator apps do. I can back up my keys where and when I want to. It's not tied to a SIM or phone number, so I can move to another device any time I want. This app has worked with every site/server I've tried (4 so far)",
+    "Brilliant app. Decided it was about time I embraced 2FA, and after reading up on my options I plumped for Aegis. Easy to use interface and great customisation and back-up/export options. Easy to import your own icons on top of the pre-supplied ones. App is actively being developed and improved; always a good sign. Love it.",
     5,
-    "2022-03-30",
-    ["open source, ad-free, and lets me control my keys", "This app has worked with every site"]
+    "2022-12-16T17:08:58.826Z",
+    "paul b",
+    "https://play.google.com/store/apps/details?id=com.beemdevelopment.aegis&reviewId=22c441a1-0983-4e84-8867-ba9a3724f5ce",
   ),
   new Review(
-    "The best authenticator app. Open sourse, no ads, full control, import or export from other apps. Password protected, and the best is easy backup that can be saved anywhere. Couldn't find a better app with all these features.",
+    'Simple and does the job. Love the interface and the backing up tokens to a file feature. Feels good to be in full control of the data and not depending on some "cloud" company to look after me. For an effective backup I use Syncthing to make a copy of the encrypted file to my desktops.',
     5,
-    "2023-08-25",
-    ["best authenticator app", "Couldn't find a better app"]
+    "2021-01-12T12:33:44.940Z",
+    "Suman Bhattacharya",
+    "https://play.google.com/store/apps/details?id=com.beemdevelopment.aegis&reviewId=edd0272e-bf26-4a19-b4bf-fde0c865c1df",
   ),
   new Review(
-    "Free, open source, it works completely offline, and allows you to encrypt the safe with a password of your choice. Requires only 3 permissions, avoiding dozens of unnecessary ones. Definitely the best Android app for managing two-step verification tokens.",
+    "I can't tell you how nice it is to be able to have total control over these codes. The abilities you have added for importing and exporting are a godsend. Others like Microsoft Authenticator just use these apps to make us more dependent on their ecosystem. Thank you!",
     5,
-    "2023-08-9",
-    [
-      "Free, open source, it works completely offline",
-      "Definitely the best Android app for managing two-step verification tokens",
-    ]
+    "2021-06-30T12:31:49.115Z",
+    "Alex (xan500)",
+    "https://play.google.com/store/apps/details?id=com.beemdevelopment.aegis&reviewId=b71de76b-4c1d-4ad9-91ec-53f64f510d72",
+  ),
+  new Review(
+    "Best 2FA app out there. Free, open source, encrypted, biometrics available, no need to provide any personal details to use it, automatic encrypted backups every time there is a change. Best feature for me is being able to focus the search input box when I open the app so I can search for what I need right away.",
+    5,
+    "2023-06-03T10:16:10.560Z",
+    "Mihail-Florin Popa",
+    "https://play.google.com/store/apps/details?id=com.beemdevelopment.aegis&reviewId=9b818410-f821-4da5-85ee-85793fe9fce9",
+  ),
+  new Review(
+    "I've tried several 2fa apps and found this to be the best. Simple and does the job well. You manage your own backups and decide where to keep them. Your in control of your own data. Clean, no trackers. Minimal permissions. This is the way all apps should be.",
+    5,
+    "2024-04-15T00:50:34.991Z",
+    "D M",
+    "https://play.google.com/store/apps/details?id=com.beemdevelopment.aegis&reviewId=c9f9d2c4-d8ae-4b69-bee9-2da28949ef1f",
   ),
 ];
