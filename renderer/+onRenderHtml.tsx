@@ -38,7 +38,7 @@ const onRenderHtml: OnRenderHtmlAsync = async (
     ? "Return to Aegis Authenticator, the free and open-source two-factor authentication app for Android."
     : isPrivacy
       ? "Aegis Authenticator does not collect any data from your device. Read our privacy policy and learn how the app uses camera access."
-      : "Protect your accounts with Aegis, a free and open-source 2FA app for Android. Encrypted vault, biometric unlock, and backups. No ads or account required.";
+      : "Aegis Authenticator is a free, open-source 2FA app for Android. Features an encrypted vault, biometric unlock and backups. No ads or account required.";
   const canonicalUrl = `${origin}${pathname}`;
   const canonicalTags = isError
     ? ""
@@ -72,12 +72,12 @@ const onRenderHtml: OnRenderHtmlAsync = async (
           creator: [
             {
               "@type": "Person",
-              name: "Alex Bakker",
+              name: "Alexander Bakker",
               url: "https://github.com/alexbakker",
             },
             {
               "@type": "Person",
-              name: "Michael Schattgen",
+              name: "Michael Schättgen",
               url: "https://schattgen.nl",
             },
           ],
@@ -107,12 +107,12 @@ const onRenderHtml: OnRenderHtmlAsync = async (
       <meta property="og:image:type" content="image/png" />
       <meta property="og:image:width" content="1200" />
       <meta property="og:image:height" content="630" />
-      <meta property="og:image:alt" content="Aegis Authenticator. Your security. Under your control. Free, open-source 2FA for Android." />
+      <meta property="og:image:alt" content="Aegis Authenticator. Free and open-source 2FA for Android." />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content="${title}" />
       <meta name="twitter:description" content="${description}" />
       <meta name="twitter:image" content="${origin}/social-preview.png" />
-      <meta name="twitter:image:alt" content="Aegis Authenticator. Your security. Under your control. Free, open-source 2FA for Android." />
+      <meta name="twitter:image:alt" content="Aegis Authenticator. Free and open-source 2FA for Android." />
       <meta name="application-name" content="Aegis Authenticator" />
       <meta name="author" content="Beem Development" />
       <link rel="author" href="https://github.com/beemdevelopment" />

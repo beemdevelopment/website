@@ -181,19 +181,6 @@ html {
 .hero-copy {
   padding-bottom: 12px;
 }
-.eyebrow-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--line);
-  font-size: 13px;
-  font-weight: 550;
-  color: var(--muted) !important;
-}
-.eyebrow-pill > svg {
-  margin-left: 9px;
-}
 .status-dot {
   display: inline-block;
   width: 6px;
@@ -481,11 +468,6 @@ html {
   font: 10px monospace;
   color: var(--muted);
 }
-.card-label {
-  color: var(--muted);
-  font-size: 12px;
-  margin: 0 0 16px;
-}
 .aegis-site h3 {
   font-size: 23px;
   letter-spacing: -0.8px;
@@ -493,7 +475,7 @@ html {
   line-height: 1.3;
   margin: 0 0 18px;
 }
-.feature-card > p:not(.card-label) {
+.feature-card > p {
   color: var(--muted);
   font-size: 13px;
   line-height: 1.85;
@@ -532,9 +514,6 @@ html {
 }
 .source-copy {
   align-self: center;
-}
-.source-copy .eyebrow {
-  color: #91b0f9;
 }
 .source-copy h2 {
   font-size: clamp(32px, 3.1vw, 44px);
@@ -839,12 +818,8 @@ html {
   grid-template-columns: 1fr 1.3fr;
   gap: 75px;
 }
-.faq-heading > p:not(.eyebrow) {
-  font-size: 14px;
-  line-height: 1.85;
-  color: var(--muted);
-  margin: 22px 0;
-  max-width: 280px;
+.faq-heading > .text-link {
+  margin-top: 22px;
 }
 .faq-list {
   border-top: 1px solid var(--line);
@@ -1094,10 +1069,6 @@ html {
     width: 280px;
     height: 500px;
   }
-  .eyebrow-pill {
-    font-size: 12px;
-    gap: 7px;
-  }
   .hero .button {
     font-size: 11px;
     padding: 13px 14px;
@@ -1130,11 +1101,8 @@ html {
   .feature-card h3 {
     font-size: 19px;
   }
-  .feature-card > p:not(.card-label) {
+  .feature-card > p {
     font-size: 12px;
-  }
-  .card-label {
-    font-size: 11px;
   }
   .feature-details li {
     font-size: 10px;
@@ -1256,9 +1224,6 @@ html {
   .hero-copy {
     padding-bottom: 0;
   }
-  .eyebrow-pill {
-    font-size: 12px;
-  }
   .hero h1 {
     font-size: clamp(40px, 11vw, 64px);
     letter-spacing: -2.8px;
@@ -1350,17 +1315,14 @@ html {
   .feature-top {
     margin-bottom: 27px;
   }
-  .card-label {
-    font-size: 12px;
-  }
   .feature-card h3 {
     font-size: 25px;
     max-width: 310px;
   }
-  .feature-card > p:not(.card-label) {
+  .feature-card > p {
     font-size: 13px;
   }
-  .feature-card > p:not(.card-label) {
+  .feature-card > p {
     padding-bottom: 22px;
   }
   .feature-details li {
@@ -1450,10 +1412,8 @@ html {
     grid-template-columns: 1fr;
     gap: 32px;
   }
-  .faq-heading > p:not(.eyebrow) {
-    max-width: 360px;
-    margin-block: 19px;
-    font-size: 13px;
+  .faq-heading > .text-link {
+    margin-top: 19px;
   }
   .faq-list summary {
     padding-block: 23px;

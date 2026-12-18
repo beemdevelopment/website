@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <title>Aegis Authenticator</title>
-  <desc>Your security. Under your control. Free, open-source 2FA for Android.</desc>
+  <desc>Free and open-source 2FA for Android. Encrypted vault, backups and biometric unlock.</desc>
   <defs>
     <symbol id="aegis-mark" viewBox="0 0 36.967 32.845">
       <g transform="translate(-90.594 -97.398)">
@@ -17,9 +17,9 @@
   <use href="#aegis-mark" x="72" y="60" width="39" height="35" fill="#152033" />
   <g font-family="Arial, Helvetica, sans-serif">
     <text x="126" y="89" font-size="32" font-weight="700" letter-spacing="-1" fill="#152033">Aegis <tspan font-weight="400" fill="#606d80">Authenticator</tspan></text>
-    <text x="72" y="240" font-size="72" font-weight="700" letter-spacing="-3" fill="#152033">Your security.</text>
-    <text x="72" y="325" font-size="72" font-weight="700" letter-spacing="-3" fill="#245bea">Under your control.</text>
-    <text x="72" y="402" font-size="26" fill="#606d80">Free, open-source 2FA for Android.</text>
+    <text x="72" y="240" font-size="72" font-weight="700" letter-spacing="-3" fill="#152033">Free and open-source</text>
+    <text x="72" y="325" font-size="72" font-weight="700" letter-spacing="-3" fill="#245bea">2FA for Android.</text>
+    <text x="72" y="402" font-size="26" fill="#606d80">Encrypted vault, backups and biometric unlock.</text>
     <rect x="828" y="164" width="300" height="300" rx="46" fill="#edf2fc" stroke="#d7e1f7" />
     <use href="#aegis-mark" x="892" y="236" width="172" height="153" fill="#245bea" />
     <path d="M72 526H1128" stroke="#dfe5ed" />

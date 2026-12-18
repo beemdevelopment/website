@@ -40,23 +40,20 @@ const fdroid = "https://f-droid.org/packages/com.beemdevelopment.aegis/";
 const features = [
   {
     icon: LockKeyhole,
-    title: "Protected at rest. Ready when you are.",
-    text: "Your tokens stay in an encrypted vault on your device. Unlock with your password or biometrics, without compromising everyday convenience.",
-    label: "Encrypted vault",
+    title: "Your tokens, encrypted",
+    text: "Your tokens live in a vault encrypted with your password, right on your device. Prefer something quicker? Unlock it with your fingerprint or face instead.",
     details: ["Password protection", "Biometric unlock"],
   },
   {
     icon: ArrowDownToLine,
-    title: "Change devices. Keep your access.",
-    text: "Import from other authenticators, export your vault, and enable automatic backups. You decide where your data goes, now and in the future.",
-    label: "Backups and portability",
+    title: "Moving to a new phone",
+    text: "Bring your tokens over from other authenticators, export your vault whenever you like, and let Aegis back it up automatically to a location you choose.",
     details: ["Automatic backups", "Import and export"],
   },
   {
     icon: Palette,
-    title: "Built for the way you use Android.",
+    title: "Organize it your way",
     text: "Organize accounts with groups and custom icons. Choose the layout and theme that work for you, with native support for Material You.",
-    label: "Made for Android",
     details: ["Custom icons and groups", "Material You"],
   },
 ];
@@ -226,19 +223,16 @@ function Page() {
       <main id="main">
         <section className="hero container" aria-labelledby="hero-title">
           <div className="hero-copy">
-            <a href={github} className="eyebrow-pill">
-              Open-source authentication for Android <ArrowUpRight size={13} />
-            </a>
             <h1 id="hero-title">
               Aegis
               <br />
               <span>Authenticator</span>
             </h1>
-            <p className="hero-tagline">Your security. Under your control.</p>
+            <p className="hero-tagline">Free, open-source 2FA for Android.</p>
             <p className="hero-description">
-              Aegis is a free, open-source authenticator for Android. Keep your
-              verification codes in an encrypted vault, with backups and full
-              control over your accounts.
+              Aegis generates 2-step verification codes on your device and keeps
+              them in an encrypted vault. It supports TOTP and HOTP, and offers
+              import, export and automatic backups.
             </p>
             <div className="store-buttons">
               <a href={playStore} className="button">
@@ -262,7 +256,7 @@ function Page() {
             <div
               className="hero-metrics"
               role="group"
-              aria-label="Aegis in numbers"
+              aria-label="Project statistics"
             >
               <a href={playStore}>
                 <strong>
@@ -375,25 +369,15 @@ function Page() {
         >
           <div className="section-heading">
             <div>
-              <h2 id="features-title">
-                Built to keep your
-                <br />
-                accounts secure.
-              </h2>
+              <h2 id="features-title">Why Aegis</h2>
             </div>
-            <p>
-              Strong security is only useful if it works for you. Aegis brings
-              protection, portability, and a native Android experience together
-              in one place.
-            </p>
           </div>
           <div className="feature-grid">
-            {features.map(({ icon: Icon, title, text, label, details }) => (
+            {features.map(({ icon: Icon, title, text, details }) => (
               <article className="feature-card" key={title}>
                 <div className="feature-top">
                   <Icon size={30} strokeWidth={1.4} />
                 </div>
-                <p className="card-label">{label}</p>
                 <h3>{title}</h3>
                 <p>{text}</p>
                 <ul className="feature-details">
@@ -415,25 +399,19 @@ function Page() {
           aria-labelledby="open-source-title"
         >
           <div className="source-copy">
-            <p className="eyebrow">Open source</p>
-            <h2 id="open-source-title">
-              Security you can
-              <br />
-              <span>see for yourself.</span>
-            </h2>
+            <h2 id="open-source-title">Developed in the open</h2>
             <p>
-              Aegis is developed in public. Anyone can read the source code,
-              report an issue, or contribute an improvement. More than 13,000
-              people have starred the project on GitHub.
+              Aegis is developed on GitHub under the GPLv3 licence. Anyone can
+              read the code, report a bug or send a contribution.
             </p>
             <a href={github} className="text-link">
-              Explore the code on GitHub <ArrowUpRight size={18} />
+              View source on GitHub <ArrowUpRight size={18} />
             </a>
             <a
               href={`${github}/blob/master/docs/vault.md`}
               className="security-design-link"
             >
-              Read about our security design{" "}
+              Vault format and security design{" "}
               <ArrowUpRight size={13} aria-hidden="true" />
             </a>
           </div>
@@ -487,7 +465,7 @@ function Page() {
         >
           <div className="section-heading">
             <div>
-              <h2 id="start-title">Get started with Aegis.</h2>
+              <h2 id="start-title">Getting started</h2>
             </div>
             <a href="#download" className="text-link">
               Download Aegis <ArrowRight size={17} />
@@ -521,10 +499,11 @@ function Page() {
               <div className="step-icon">
                 <ShieldCheck />
               </div>
-              <h3>Back up. Stay in control.</h3>
+              <h3>Set up backups</h3>
               <p>
-                Set up automatic backups, then access your verification codes
-                whenever you need them. Even offline.
+                Turn on automatic backups to keep your vault safe. Your codes
+                are generated on your device, so they keep working without an
+                internet connection.
               </p>
             </article>
           </div>
@@ -539,7 +518,6 @@ function Page() {
         >
           <div className="faq-heading">
             <h2 id="faq-title">Frequently asked questions</h2>
-            <p>Everything else you need to know before making the switch.</p>
             <a className="text-link" href={`${github}/issues`}>
               Visit the issue tracker <ArrowUpRight size={16} />
             </a>
@@ -565,10 +543,9 @@ function Page() {
           <div className="download-symbol" aria-hidden="true">
             <img src="/aegis.svg" alt="" />
           </div>
-          <h2 id="download-title">Get Aegis Authenticator.</h2>
+          <h2 id="download-title">Download Aegis Authenticator.</h2>
           <p>
-            Get Aegis Authenticator for Android. Free, open source, and built
-            around you.
+            Available on Google Play and F-Droid, or as an APK from GitHub.
           </p>
           <div className="store-buttons">
             <a className="button" href={playStore}>
@@ -592,7 +569,7 @@ function Page() {
               <img src="/aegis.svg" alt="" width="30" height="27" />
               <span>Aegis</span>
             </a>
-            <p>Independent security. Built for Android.</p>
+            <p>Free and open-source 2FA for Android.</p>
           </div>
           <nav aria-label="Footer navigation">
             <a href={github}>
@@ -608,15 +585,14 @@ function Page() {
         <div className="footer-bottom">
           <div className="footer-credit">
             <p>
-              Created by <a href="https://github.com/alexbakker">Alex Bakker</a>{" "}
-              and <a href="https://schattgen.nl">Michael Schattgen</a>.
+              Created by <a href="https://github.com/alexbakker">Alexander Bakker</a>{" "}
+              and <a href="https://schattgen.nl">Michael Schättgen</a>.
             </p>
             <p>
-              The independent developers behind{" "}
+              Aegis is developed by{" "}
               <a href="https://github.com/beemdevelopment">Beem Development</a>.
             </p>
           </div>
-          <span>Free. Open source. Independently built.</span>
           <a href="#" aria-label="Back to top">
             Back to top <ArrowDown size={13} />
           </a>
