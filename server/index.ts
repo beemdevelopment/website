@@ -51,8 +51,10 @@ async function startServer() {
   // Vike middleware. It should always be our last middleware (because it's a
   // catch-all middleware superseding any middleware placed after it).
   app.get('*', async (req, res, next) => {
+    // In production this path is a static copy of /privacy, see scripts/copy-legacy-privacy-page.mjs
+    const urlOriginal = req.path === '/aegis/privacy.html' ? '/privacy' : req.originalUrl
     const pageContextInit = {
-      urlOriginal: req.originalUrl
+      urlOriginal
     }
     const pageContext = await renderPage(pageContextInit)
     const { httpResponse } = pageContext

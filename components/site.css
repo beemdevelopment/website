@@ -11,6 +11,9 @@
   font-family: Inter, sans-serif;
   font-size: 15px;
   line-height: 1.7;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
   color-scheme: light;
 }
 .aegis-site.night {
@@ -1519,4 +1522,28 @@ html {
     transition: none !important;
     animation: none !important;
   }
+}
+.aegis-site > main {
+  flex: 1;
+}
+.legal-page > * {
+  max-width: 720px;
+}
+.legal-page h1 {
+  font-size: clamp(34px, 3.3vw, 48px);
+  line-height: 1.12;
+  letter-spacing: -2px;
+  font-weight: 500;
+  margin: 0 0 28px;
+}
+.legal-page p,
+.legal-page li {
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.8;
+}
+.legal-page a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
