@@ -23,28 +23,15 @@ const onRenderHtml: OnRenderHtmlAsync = async (
 
   const origin = "https://getaegis.app";
   const pathname = pageContext.urlPathname.replace(/\/+$/, "") || "/";
-  // Vike uses true for 404 pages and false for other error pages.
-  const isError = typeof pageContext.is404 === "boolean";
-  const isHome = pathname === "/" && !isError;
-  const isPrivacy = pathname === "/privacy" && !isError;
-  const title = isError
-    ? `${pageContext.is404 ? "Page not found" : "Something went wrong"} | Aegis Authenticator`
-    : isPrivacy
-      ? "Privacy Policy | Aegis Authenticator"
-      : isHome
-        ? "Aegis Authenticator | Free & Open-Source 2FA for Android"
-        : "About | Aegis Authenticator";
-  const description = isError
-    ? "Return to Aegis Authenticator, the free and open-source two-factor authentication app for Android."
-    : isPrivacy
-      ? "Aegis Authenticator does not collect any data from your device. Read our privacy policy and learn how the app uses camera access."
-      : "Aegis Authenticator is a free, open-source 2FA app for Android. Features an encrypted vault, biometric unlock and backups. No ads or account required.";
+  const isHome = pathname === "/";
+  const isPrivacy = pathname === "/privacy";
+  const title = isPrivacy
+    ? "Privacy Policy | Aegis Authenticator"
+    : "Aegis Authenticator | Free & Open-Source 2FA for Android";
+  const description = isPrivacy
+    ? "Aegis Authenticator does not collect any data from your device. Read our privacy policy and learn how the app uses camera access."
+    : "Aegis Authenticator is a free, open-source 2FA app for Android. Features an encrypted vault, biometric unlock and backups. No ads or account required.";
   const canonicalUrl = `${origin}${pathname}`;
-  const canonicalTags = isError
-    ? ""
-    : escapeInject`
-      <link rel="canonical" href="${canonicalUrl}" />
-      <meta property="og:url" content="${canonicalUrl}" />`;
   const structuredData = isHome
     ? escapeInject`
       <script type="application/ld+json">${dangerouslySkipEscape(
@@ -96,8 +83,8 @@ const onRenderHtml: OnRenderHtmlAsync = async (
       <link rel="stylesheet" href="https://rsms.me/inter/inter.css">
       <title>${title}</title>
       <meta name="description" content="${description}" />
-      <meta name="robots" content="${isHome || isPrivacy ? "index, follow" : "noindex, follow"}" />
-      ${canonicalTags}
+      <link rel="canonical" href="${canonicalUrl}" />
+      <meta property="og:url" content="${canonicalUrl}" />
       <meta property="og:type" content="website" />
       <meta property="og:site_name" content="Aegis Authenticator" />
       <meta property="og:locale" content="en_US" />
